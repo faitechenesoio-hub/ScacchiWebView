@@ -17,19 +17,15 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Accept licenses & check SDK
+      - name: Prepare SDK & settings
         run: |
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
           /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
-      - name: Check project structure & settings
-        run: |
-          ls -la
-          ls -la app || true
           echo 'include(":app")' > settings.gradle
       - name: Install Gradle
         run: sudo apt-get update && sudo apt-get install -y gradle
       - name: Build Debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
